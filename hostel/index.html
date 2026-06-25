@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NestiFy - Modern Hostel Complaint Management System. File and track complaints instantly.">
+  <title>NestiFy - Hostel Complaint Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Righteous&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons (for interactive design icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Glow Circles for Glassmorphism -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Branding Header -->
+    <header class="app-header">
+      <div class="logo-container" id="logoContainer">
+        <i class="fa-solid fa-hotel logo-icon"></i>
+        <h1 class="logo-text">NestiFy</h1>
+      </div>
+      <div class="header-actions" id="headerActions" style="display: none;">
+        <span class="user-display" id="userDisplay"><i class="fa-solid fa-user"></i> <span id="userNameText">Student</span></span>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- ================= PORTAL SELECTOR (LANDING PAGE) ================= -->
+      <section id="portalSelectorSection" class="auth-card active-card">
+        <h2 class="section-title">Welcome to NestiFy</h2>
+        <p class="section-subtitle">Select your portal to log in or register</p>
+        <div class="portal-options">
+          <button id="selectStudentBtn" class="portal-btn">
+            <div class="portal-icon-box">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3>Student Portal</h3>
+            <p>Report complaints, upload photos, and track resolution status</p>
+          </button>
+          <button id="selectAdminBtn" class="portal-btn">
+            <div class="portal-icon-box">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3>Admin Portal</h3>
+            <p>Manage hostel complaints, scan evidence, and resolve issues</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STUDENT AUTHENTICATION ================= -->
+      <section id="studentAuthSection" class="auth-card">
+        <button class="back-btn back-to-landing"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        
+        <div class="tab-container">
+          <button class="auth-tab active" id="studentLoginTab">Student Login</button>
+          <button class="auth-tab" id="studentRegisterTab">Student Register</button>
+        </div>
+
+        <!-- Student Login Form -->
+        <form id="studentLoginForm" class="auth-form active-form">
+          <div class="form-group">
+            <label for="studentLoginRegNo"><i class="fa-solid fa-hashtag"></i> Register Number (5 Digits)</label>
+            <input type="number" id="studentLoginRegNo" placeholder="e.g. 12345" required min="1" max="99999" oninput="if(value.length>5) value=value.slice(0,5)">
+          </div>
+          <div class="form-group">
+            <label for="studentLoginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="studentLoginPassword" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log In <i class="fa-solid fa-sign-in-alt"></i></button>
+        </form>
+
+        <!-- Student Register Form -->
+        <form id="studentRegisterForm" class="auth-form">
+          <div class="form-group">
+            <label for="studentRegNo"><i class="fa-solid fa-hashtag"></i> Register Number (Up to 5 Digits)</label>
+            <input type="number" id="studentRegNo" placeholder="e.g. 12345" required min="1" max="99999" oninput="if(value.length>5) value=value.slice(0,5)">
+            <span class="field-hint">Numbers only. Maximum 5 digits.</span>
+          </div>
+          <div class="form-group">
+            <label for="studentRegPassword"><i class="fa-solid fa-lock"></i> Create Password</label>
+            <input type="password" id="studentRegPassword" placeholder="Minimum 4 characters" required minlength="4">
+          </div>
+          <div class="form-group">
+            <label for="studentRegConfirmPassword"><i class="fa-solid fa-lock"></i> Confirm Password</label>
+            <input type="password" id="studentRegConfirmPassword" placeholder="Re-enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Register Account <i class="fa-solid fa-user-plus"></i></button>
+        </form>
+      </section>
+
+      <!-- ================= ADMIN AUTHENTICATION ================= -->
+      <section id="adminAuthSection" class="auth-card">
+        <button class="back-btn back-to-landing"><i class="fa-solid fa-arrow-left"></i> Back</button>
+
+        <div class="tab-container">
+          <button class="auth-tab active" id="adminLoginTab">Admin Login</button>
+          <button class="auth-tab" id="adminRegisterTab">Admin Register</button>
+        </div>
+
+        <!-- Admin Login Form -->
+        <form id="adminLoginForm" class="auth-form active-form">
+          <div class="form-group">
+            <label for="adminLoginRegNo"><i class="fa-solid fa-id-card"></i> Register ID</label>
+            <input type="text" id="adminLoginRegNo" placeholder="e.g. abcd" required>
+          </div>
+          <div class="form-group">
+            <label for="adminLoginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="adminLoginPassword" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log In <i class="fa-solid fa-shield-halved"></i></button>
+        </form>
+
+        <!-- Admin Register Form -->
+        <form id="adminRegisterForm" class="auth-form">
+          <div class="form-group">
+            <label for="adminRegName"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="adminRegName" placeholder="e.g. Warden Johnson" required>
+          </div>
+          <div class="form-group">
+            <label for="adminRegNo"><i class="fa-solid fa-id-card"></i> Register ID</label>
+            <input type="text" id="adminRegNo" placeholder="e.g. abcd" required>
+            <span class="field-hint">Alphanumeric text format.</span>
+          </div>
+          <div class="form-group">
+            <label for="adminRegPassword"><i class="fa-solid fa-lock"></i> Create Password</label>
+            <input type="password" id="adminRegPassword" placeholder="Minimum 4 characters" required minlength="4">
+          </div>
+          <div class="form-group">
+            <label for="adminRegConfirmPassword"><i class="fa-solid fa-lock"></i> Confirm Password</label>
+            <input type="password" id="adminRegConfirmPassword" placeholder="Re-enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Register Admin <i class="fa-solid fa-user-shield"></i></button>
+        </form>
+      </section>
+
+      <!-- ================= STUDENT DASHBOARD ================= -->
+      <section id="studentDashboardSection" class="dashboard-card">
+        <div class="dashboard-nav">
+          <button id="studentNewComplaintTab" class="dash-nav-btn active"><i class="fa-solid fa-pen-to-square"></i> New Complaint</button>
+          <button id="studentMyComplaintsTab" class="dash-nav-btn"><i class="fa-solid fa-list-check"></i> My Complaints (<span id="myComplaintsCount">0</span>)</button>
+        </div>
+
+        <div class="dashboard-content">
+          <!-- Student New Complaint Form View -->
+          <div id="newComplaintView" class="dashboard-view active-view">
+            <h2 class="panel-title">Lodge a Hostel Complaint</h2>
+            <form id="complaintForm" class="complaint-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="complaintStudentName"><i class="fa-solid fa-user"></i> Full Name</label>
+                  <input type="text" id="complaintStudentName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="complaintRoomNo"><i class="fa-solid fa-door-open"></i> Room Number</label>
+                  <input type="text" id="complaintRoomNo" placeholder="e.g. 302-A" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="complaintCategory"><i class="fa-solid fa-tags"></i> Complaint Category</label>
+                  <select id="complaintCategory" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="Plumbing">Plumbing (Leakage, Taps, Washrooms)</option>
+                    <option value="Electrical">Electrical (Lights, Fan, AC, Socket)</option>
+                    <option value="Carpentry">Carpentry (Bed, Door, Window, Lock)</option>
+                    <option value="Cleaning">Cleaning / Housekeeping</option>
+                    <option value="Internet">Internet / Wi-Fi</option>
+                    <option value="Security">Security / Safety</option>
+                    <option value="Other">Other / General Issue</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="complaintPriority"><i class="fa-solid fa-triangle-exclamation"></i> Priority Level</label>
+                  <select id="complaintPriority" required>
+                    <option value="" disabled selected>Select priority</option>
+                    <option value="High">High (Urgent Attention)</option>
+                    <option value="Medium">Medium (Standard Issue)</option>
+                    <option value="Low">Low (Minor Inquiry)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="complaintDesc"><i class="fa-solid fa-align-left"></i> Description</label>
+                <textarea id="complaintDesc" rows="4" placeholder="Detail your hostel problem clearly..." required></textarea>
+              </div>
+
+              <!-- Photo Upload & Scanning Feature -->
+              <div class="form-group">
+                <label><i class="fa-solid fa-image"></i> Upload Photo (Recommended for Big Issues)</label>
+                <div class="file-dropzone" id="photoDropzone">
+                  <input type="file" id="complaintPhoto" accept="image/*" class="file-input">
+                  <div class="dropzone-content" id="dropzoneText">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <span>Drag and drop your image, or <span class="highlight">browse</span></span>
+                    <span class="file-size-limit">Supports JPG, PNG (Max 5MB)</span>
+                  </div>
+                  <div class="scanning-wrapper" id="scanningWrapper" style="display: none;">
+                    <div class="scanning-image-container">
+                      <img id="scanningPreview" src="" alt="Scanning Preview">
+                      <div class="scanner-laser" id="scannerLaser"></div>
+                    </div>
+                    <div class="scanning-status">
+                      <i class="fa-solid fa-circle-notch fa-spin status-spinner"></i>
+                      <span id="scanStatusMsg">Scanning Image Evidence...</span>
+                      <div class="scan-progress-bar"><div class="scan-progress" id="scanProgress"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="submitComplaintBtn" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Complaint</button>
+            </form>
+          </div>
+
+          <!-- Student My Complaints View -->
+          <div id="myComplaintsView" class="dashboard-view">
+            <h2 class="panel-title">Your Submitted Complaints</h2>
+            <div id="studentComplaintsContainer" class="complaints-list">
+              <!-- Dynamically populated or empty state -->
+              <div class="empty-state">
+                <i class="fa-solid fa-clipboard-list empty-icon"></i>
+                <p>No complaints submitted yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN DASHBOARD ================= -->
+      <section id="adminDashboardSection" class="dashboard-card">
+        <!-- Stats Summary -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Total Complaints</span>
+              <span class="stat-value" id="statTotal">0</span>
+            </div>
+            <i class="fa-solid fa-folder-open stat-icon text-indigo"></i>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Pending Status</span>
+              <span class="stat-value text-warning" id="statPending">0</span>
+            </div>
+            <i class="fa-solid fa-clock-rotate-left stat-icon text-warning"></i>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Resolved Issues</span>
+              <span class="stat-value text-success" id="statResolved">0</span>
+            </div>
+            <i class="fa-solid fa-circle-check stat-icon text-success"></i>
+          </div>
+        </div>
+
+        <!-- Filters & Actions -->
+        <div class="table-filter-bar">
+          <h2 class="panel-title m-0">Student Complaints Database</h2>
+          <div class="filter-controls">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="adminSearchInput" placeholder="Search by name/room...">
+            </div>
+            <select id="adminCategoryFilter">
+              <option value="All">All Categories</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Carpentry">Carpentry</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Internet">Internet</option>
+              <option value="Security">Security</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="adminStatusFilter">
+              <option value="All">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="adminPriorityFilter">
+              <option value="All">All Priorities</option>
+              <option value="High">High Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Admin Table Grid -->
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Room</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminComplaintsTableBody">
+              <!-- Dynamically populated rows -->
+              <tr>
+                <td colspan="8" class="table-empty">
+                  <i class="fa-solid fa-database table-empty-icon"></i>
+                  <p>No complaints filed yet.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 NestiFy. Built for hostels, crafted with passion. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
